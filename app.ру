@@ -2,7 +2,7 @@ import os
 import threading
 from http.server import HTTPServer, BaseHTTPRequestHandler
 
-# 1. Простой веб-сервер для Render
+# 1. Веб-сервер для удержания Render в статусе Live
 class SimpleHandler(BaseHTTPRequestHandler):
    def do_GET(self):
        self.send_response(200)
@@ -14,9 +14,16 @@ def run_server():
    server = HTTPServer(('0.0.0.0', port), SimpleHandler)
    server.serve_forever()
 
-# Запускаем сервер в фоновом потоке
+# Запускаем веб-сервер в фоновом режиме
 threading.Thread(target=run_server, daemon=True).start()
 
-# 2. Запуск самого бота из main.py
-if __name__ == "__main__":
+# 2. Безопасный запуск вашего бота из main.py
+try:
    import main
+except Exception as e:
+   print(f"Error starting bot: {e}")
+
+# Держим процесс активным
+import time
+while True:
+   time.sleep(3600)

@@ -1,7 +1,8 @@
-from http.server import HTTPServer, BaseHTTPRequestHandler
-import threading
 import os
+import threading
+from http.server import HTTPServer, BaseHTTPRequestHandler
 
+# 1. Простой веб-сервер для Render
 class SimpleHandler(BaseHTTPRequestHandler):
    def do_GET(self):
        self.send_response(200)
@@ -13,8 +14,9 @@ def run_server():
    server = HTTPServer(('0.0.0.0', port), SimpleHandler)
    server.serve_forever()
 
-# Запускаем веб-сервер в фоне
+# Запускаем сервер в фоновом потоке
 threading.Thread(target=run_server, daemon=True).start()
 
-# Сюда можно добавить запуск твоего бота или он у тебя в main.py?
-import main
+# 2. Запуск самого бота из main.py
+if __name__ == "__main__":
+   import main
